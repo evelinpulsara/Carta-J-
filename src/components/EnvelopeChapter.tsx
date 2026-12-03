@@ -11,7 +11,7 @@ export default function EnvelopeChapter({ onContinue }: { onContinue: () => void
   const [opened, setOpened] = useState(false);
 
   return (
-    <Paper tint="night" className="px-6 pt-24 pb-16 flex flex-col items-center text-center min-h-full">
+    <Paper tint="night" seed="envelope" page={11} className="px-6 pt-24 pb-16 flex flex-col items-center text-center min-h-full">
       <Starfield count={14} />
 
       <p className="font-hand text-xl text-[#cfd6ea] mb-1">08</p>

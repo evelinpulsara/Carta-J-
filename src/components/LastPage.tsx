@@ -2,6 +2,7 @@
 
 import { lastPage } from "@/data/content";
 import { MountainDawn } from "./DecorativeElements";
+import ScribbleOverlay from "./ScribbleOverlay";
 
 export default function LastPage({ onRestart }: { onRestart: () => void }) {
   return (
@@ -39,6 +40,7 @@ export default function LastPage({ onRestart }: { onRestart: () => void }) {
       </div>
 
       <MountainDawn className="absolute bottom-0 left-0 w-full h-36 z-0" />
+      <ScribbleOverlay seed="last-page" page={12} tone="light" />
     </div>
   );
 }

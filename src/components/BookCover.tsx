@@ -1,6 +1,7 @@
 "use client";
 
 import { CrescentMoon, ShorelineSilhouette, Starfield } from "./DecorativeElements";
+import ScribbleOverlay from "./ScribbleOverlay";
 
 export default function BookCover({ onOpen }: { onOpen: () => void }) {
   return (
@@ -40,6 +41,7 @@ export default function BookCover({ onOpen }: { onOpen: () => void }) {
       </div>
 
       <ShorelineSilhouette className="absolute bottom-0 left-0 w-full h-40" />
+      <ScribbleOverlay seed="book-cover" page={0} />
     </div>
   );
 }

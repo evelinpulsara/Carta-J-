@@ -67,7 +67,7 @@ function ChapterIcon({ icon }: { icon: TocIcon }) {
 
 export default function TableOfContents({ onSelect }: { onSelect: (id: ChapterId) => void }) {
   return (
-    <Paper className="px-5 pt-24 pb-14">
+    <Paper seed="index" page={2} className="px-5 pt-24 pb-14">
       <WashiTape className="top-16 left-6" color="var(--powder)" rotate={-8} />
       <WashiTape className="top-16 right-8" color="var(--rose)" rotate={6} />
       <Paperclip className="top-[4.6rem] right-14 rotate-[8deg]" />

@@ -343,3 +343,14 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ── Rayones de lapicero (ScribbleOverlay) ── */
+@media (prefers-reduced-motion: reduce) {
+  .scribble-stroke {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .scribble-phrase {
+    transition: none !important;
+  }
+}

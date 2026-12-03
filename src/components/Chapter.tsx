@@ -23,7 +23,7 @@ export default function Chapter({
   continueLabel?: string;
 }) {
   return (
-    <Paper tint={tint} className={quiet ? "px-6 pt-24 pb-16" : "px-6 pt-24 pb-16"}>
+    <Paper tint={tint} seed={`chapter-${number}`} page={Number(number) + 2} className={quiet ? "px-6 pt-24 pb-16" : "px-6 pt-24 pb-16"}>
       {decorations}
       <div className="max-w-[38ch] mx-auto">
         <p className="font-hand text-xl text-[var(--ink-soft)] mb-1">{number}</p>

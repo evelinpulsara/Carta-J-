@@ -24,6 +24,7 @@ import {
   pendingEnvelopeReveal,
 } from "@/data/content";
 import { songsThatRemindMeOfYou, songsThatHelpedMeLetGo } from "@/data/songs";
+import ScribbleOverlay from "./ScribbleOverlay";
 
 /* ─── renderText: convierte **bold** en <strong> ──────────── */
 
@@ -168,6 +169,7 @@ function Cover() {
 
       <FloatingParticles count={10} color="rgba(179,164,214,0.3)" />
       <ShorelineSilhouette className="absolute bottom-0 left-0 w-full h-40" />
+      <ScribbleOverlay seed="cover" page={0} />
     </section>
   );
 }
@@ -504,6 +506,7 @@ function MusicPlayer() {
           to   { height: 18px; }
         }
       `}</style>
+      <ScribbleOverlay seed="music-player" page={1} />
     </section>
   );
 }
@@ -628,6 +631,7 @@ function TableOfContents() {
           );
         })}
       </ul>
+      <ScribbleOverlay seed="index" page={2} />
     </section>
   );
 }
@@ -685,6 +689,7 @@ const defaultParticlesByTint: Record<string, number> = {
 
 function LetterSection({
   id,
+  page,
   number,
   title,
   paragraphs,
@@ -696,6 +701,7 @@ function LetterSection({
   children,
 }: {
   id: string;
+  page: number;
   number: string;
   title: string;
   paragraphs: string[];
@@ -769,6 +775,7 @@ function LetterSection({
           })}
         </div>
       </div>
+      <ScribbleOverlay seed={id} page={page} />
     </section>
   );
 }
@@ -1007,6 +1014,7 @@ function EnvelopeSection() {
           </button>
         </div>
       )}
+      <ScribbleOverlay seed="clarification" page={11} />
     </section>
   );
 }
@@ -1075,7 +1083,7 @@ function SongsSection() {
           <ul>
             {allSongs.map((s, i) => {
               const d = 0.22 + i * 0.07;
-              const TitleWrapper: any = s.url ? "a" : "div";
+              const TitleWrapper: React.ElementType = s.url ? "a" : "div";
               const wrapperProps = s.url
                 ? {
                     href: s.url,
@@ -1143,6 +1151,7 @@ function SongsSection() {
           </ul>
         </div>
       </div>
+      <ScribbleOverlay seed="songs" page={10} />
     </section>
   );
 }
@@ -1173,6 +1182,7 @@ export default function ScrollableBook() {
         {/* 01 · Comienzo (recuerdos / principios) */}
         <LetterSection
           id="beginning"
+          page={3}
           number="01"
           title="Comienzo"
           paragraphs={comienzo}
@@ -1186,6 +1196,7 @@ export default function ScrollableBook() {
         {/* 02 · Lo que pasó después (melancolía) */}
         <LetterSection
           id="after"
+          page={4}
           number="02"
           title="Lo que pasó después"
           paragraphs={loquePasoDespues}
@@ -1199,6 +1210,7 @@ export default function ScrollableBook() {
         {/* 03 · La versión de mí que no conoces (sanación / crecimiento) */}
         <LetterSection
           id="new-me"
+          page={5}
           number="03"
           title="La versión de mí que no conoces"
           paragraphs={laVersionDeMi}
@@ -1213,6 +1225,7 @@ export default function ScrollableBook() {
         {/* 04 · Dato Curioso (recuerdos / luna) */}
         <LetterSection
           id="curious-fact"
+          page={6}
           number="04"
           title="Dato Curioso"
           paragraphs={datoCurioso}
@@ -1228,6 +1241,7 @@ export default function ScrollableBook() {
         {/* 05 · Elizabeth (melancolía) */}
         <LetterSection
           id="elizabeth"
+          page={7}
           number="05"
           title="Elizabeth"
           paragraphs={elizabethContent}
@@ -1243,6 +1257,7 @@ export default function ScrollableBook() {
         {/* 06 · Lo que quería decirte antes de irme (despedida / melancolía) */}
         <LetterSection
           id="before-leaving"
+          page={8}
           number="06"
           title="Lo que quería decirte antes de irme"
           paragraphs={antesDeIrme}
@@ -1256,6 +1271,7 @@ export default function ScrollableBook() {
         {/* 07 · Gracias y Perdón (sanación / agradecimiento) */}
         <LetterSection
           id="thanks-sorry"
+          page={9}
           number="07"
           title="Gracias y Perdón"
           paragraphs={graciasPerdón}

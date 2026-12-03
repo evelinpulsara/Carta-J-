@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import ScribbleOverlay from "./ScribbleOverlay";
 
 type Tint = "none" | "cold" | "sage" | "lavender" | "night";
 
@@ -14,10 +15,15 @@ export default function Paper({
   children,
   tint = "none",
   className = "",
+  seed,
+  page,
 }: {
   children: ReactNode;
   tint?: Tint;
   className?: string;
+  /** Semilla de los rayones: cada página tiene los suyos. */
+  seed?: string | number;
+  page?: number;
 }) {
   return (
     <div
@@ -25,6 +31,7 @@ export default function Paper({
       style={{ background: tintBg[tint] }}
     >
       {children}
+      <ScribbleOverlay seed={seed ?? `paper-${tint}`} page={page} />
     </div>
   );
 }
